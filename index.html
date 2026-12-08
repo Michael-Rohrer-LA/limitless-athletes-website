@@ -92,6 +92,19 @@ header { position: sticky; top: 0; z-index: 100; background: var(--bg); border-b
 .card { padding: clamp(16px, 2.6vw, 30px); border: 1px solid var(--line); border-radius: 5px; background: var(--bg); }
 .success-photo { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 4px; margin-bottom: 12px; }
 .success-portrait { object-position: center 42%; }
+#athletenerfolge .card-grid { grid-auto-rows: 1fr; }
+.success-graphic {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4/3;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg-2);
+  color: var(--green-bright);
+}
+.success-weight { font: 400 clamp(28px, 5vw, 64px)/1 Anton, Impact, sans-serif; }
+.success-graphic svg { width: 56%; max-width: 112px; height: auto; }
 .card h3 { text-transform: uppercase; margin-bottom: 8px; }
 .card p, .prose p, .faq details p { color: var(--muted); }
 .featured { border-color: var(--green); background: var(--bg-2); }
@@ -103,6 +116,9 @@ header { position: sticky; top: 0; z-index: 100; background: var(--bg); border-b
 .service-list li::before { content: "✓"; position: absolute; left: 0; color: var(--green-bright); }
 .club-result { margin-block: 22px; padding: 12px 16px; border-left: 2px solid var(--green-bright); background: var(--bg-2); }
 .club-result h3 { margin-bottom: 6px; }
+.club-cta { gap: 8px; }
+.club-cta svg { flex: none; }
+.club-email { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
 .prose { display: grid; gap: 12px; margin-top: 16px; }
 .prose h3 { margin-top: 8px; color: var(--green-bright); }
 .values { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
@@ -157,6 +173,7 @@ footer { padding-block: 28px 65px; border-top: 1px solid var(--line); }
   .cal-inline { min-height: 640px; }
 }
 @media (max-width: 360px) {
+  #athletenerfolge .card-grid { grid-auto-rows: auto; }
   .card-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -183,7 +200,7 @@ footer { padding-block: 28px 65px; border-top: 1px solid var(--line); }
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="wrap split hero-inner">
       <div>
-        <p class="eyebrow">Athletiktraining · Sarnen · Zentralschweiz</p>
+        <p class="eyebrow">Athletiktraining · Zentralschweiz</p>
         <h1 class="display" id="hero-title">Dein Ehrgeiz verdient <span class="accent">professionelles Training.</span></h1>
         <p class="lead">Ob erster Kranz, eine Medaille oder die stärkste Saison deiner Karriere – gemeinsam arbeiten wir an den körperlichen Voraussetzungen für dein grosses Ziel.</p>
         <p class="lead">Professionelles Athletiktraining für ambitionierte Sportler, die mehr aus sich herausholen wollen.</p>
@@ -210,8 +227,24 @@ footer { padding-block: 28px 65px; border-top: 1px solid var(--line); }
       <div class="card-grid">
         <article class="card"><img class="success-photo" src="images/erfolg-marcel.jpg" alt="Marcel und Michael im Trainingsraum" width="2048" height="1536" loading="lazy"><h3>Der erste Kranz</h3><p>Marcel gewann 2026 seinen ersten Kranz.</p></article>
         <article class="card"><img class="success-photo success-portrait" src="images/erfolg-nina.jpg" alt="Nina in Tracht mit ihrem Schwingerkranz" width="842" height="1600" loading="lazy"><h3>3 Kränze in einer Saison</h3><p>Nina gewann 2026 drei Kränze.</p></article>
-        <article class="card"><h3>−7 kg Körpergewicht</h3><p>Eine Alltagsathletin erreicht ihr erstes Etappenziel und gewinnt mehr Sicherheit im Umgang mit ihrer Ernährung.</p></article>
-        <article class="card"><h3>Begeisterung fürs Krafttraining</h3><p>Ein Alltagsathlet entdeckt seine Freude am Krafttraining.</p></article>
+        <article class="card">
+          <div class="success-graphic success-weight">−7 KG</div>
+          <h3>Erstes Etappenziel erreicht.</h3>
+          <p>Eine Alltagsathletin erreicht ihr erstes persönliches Etappenziel und gewinnt mehr Sicherheit im Umgang mit ihrer Ernährung.</p>
+        </article>
+        <article class="card">
+          <div class="success-graphic" aria-hidden="true">
+            <svg viewBox="0 0 96 48" fill="currentColor" focusable="false">
+              <rect x="24" y="20" width="48" height="8" rx="4"/>
+              <rect x="14" y="5" width="14" height="38" rx="4"/>
+              <rect x="68" y="5" width="14" height="38" rx="4"/>
+              <rect x="3" y="14" width="8" height="20" rx="3"/>
+              <rect x="85" y="14" width="8" height="20" rx="3"/>
+            </svg>
+          </div>
+          <h3>Begeisterung fürs Krafttraining.</h3>
+          <p>Ein Alltagsathlet entdeckt seine Freude am Krafttraining und legt damit den Grundstein für seine weitere Entwicklung.</p>
+        </article>
       </div>
       <p class="closing">Nicht jeder Erfolg wird mit einer Medaille belohnt. Jeder Mensch hat seine eigene Erfolgsgeschichte.</p>
     </div>
@@ -282,7 +315,15 @@ footer { padding-block: 28px 65px; border-top: 1px solid var(--line); }
           <h3>Judoclub Sarnen</h3>
           <p><strong>5 gemeinsame Athletiktrainings im Jahr 2026.</strong><br>Bereits im zweiten Jahr in Folge.</p>
         </div>
-        <a class="btn btn-primary" href="https://www.instagram.com/michael_rohrer_" target="_blank" rel="noopener">Vereinszusammenarbeit anfragen<span class="visually-hidden"> auf Instagram</span></a>
+        <a class="btn btn-primary club-cta" href="mailto:limitless.athletes.kye@gmail.com?subject=Anfrage%20Vereinszusammenarbeit%20%E2%80%93%20Limitless%20Athletes&amp;body=Hoi%20Michael%0D%0A%0D%0AWir%20interessieren%20uns%20f%C3%BCr%20eine%20m%C3%B6gliche%20Zusammenarbeit%20im%20Bereich%20Athletiktraining.%0D%0A%0D%0AVerein%3A%0D%0ASportart%3A%0D%0AAnzahl%20Sportler%3A%0D%0AUnsere%20Ziele%20und%20Vorstellungen%3A%0D%0A%0D%0AWir%20w%C3%BCrden%20uns%20%C3%BCber%20einen%20unverbindlichen%20Austausch%20freuen.%0D%0A%0D%0ALiebe%20Gr%C3%BCsse">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <path d="m4 7 8 6 8-6"/>
+          </svg>
+          Vereinszusammenarbeit anfragen
+        </a>
+        <p class="button-note">Persönlich · Individuell · Unverbindlich</p>
+        <p class="club-email">limitless.athletes.kye@gmail.com</p>
       </div>
       <img class="club-photo" src="images/judoclub-sarnen-athletiktraining.jpg" alt="Judoclub Sarnen beim gemeinsamen Athletiktraining im Unterarmstütz" width="1200" height="900" loading="lazy">
     </div>
@@ -324,6 +365,8 @@ footer { padding-block: 28px 65px; border-top: 1px solid var(--line); }
         <details><summary>Garantierst du mir sportliche Erfolge?</summary><p>Nein. Wettkampfresultate hängen von vielen Faktoren ab. Ich unterstütze dich dabei, die körperlichen Voraussetzungen für deine sportlichen Ziele gezielt zu entwickeln.</p></details>
         <details><summary>Was passiert bei der kostenlosen Trainingsanalyse?</summary><p>Wir schauen gemeinsam auf deine aktuelle Trainingssituation, deine Ziele und mögliche Ansatzpunkte für deine weitere Entwicklung.</p></details>
         <details><summary>Muss ich danach ein Coaching buchen?</summary><p>Nein. Das Gespräch ist kostenlos und unverbindlich. Ob du deinen Weg anschliessend alleine oder gemeinsam mit mir gehst, entscheidest du selbst.</p></details>
+        <details><summary>Für welche Sportarten eignet sich dein Coaching?</summary><p>Mein Schwerpunkt liegt auf ambitionierten Wettkampfsportlern. Die Trainingsplanung wird individuell auf die körperlichen Anforderungen deiner Sportart und deine persönlichen Ziele abgestimmt.</p></details>
+        <details><summary>Was kostet eine Zusammenarbeit?</summary><p>Die Kosten richten sich nach dem Umfang und der Dauer deiner Betreuung. In der kostenlosen Trainingsanalyse finden wir gemeinsam heraus, welche Form der Zusammenarbeit für dich sinnvoll sein könnte.</p></details>
       </div>
     </div>
   </section>
