@@ -116,7 +116,10 @@ header { position: sticky; top: 0; z-index: 100; background: var(--bg); border-b
 .service-list li::before { content: "✓"; position: absolute; left: 0; color: var(--green-bright); }
 .club-result { margin-block: 22px; padding: 12px 16px; border-left: 2px solid var(--green-bright); background: var(--bg-2); }
 .club-result h3 { margin-bottom: 6px; }
+.club-contact { display: grid; justify-items: start; gap: 6px; }
 .club-cta { gap: 8px; }
+.club-cta-secondary { border-color: var(--green); }
+.club-phone { margin-bottom: 8px; font-size: 17px; font-weight: 600; }
 .club-cta svg { flex: none; }
 .club-email { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
 .prose { display: grid; gap: 12px; margin-top: 16px; }
@@ -170,6 +173,12 @@ footer { padding-block: 28px 65px; border-top: 1px solid var(--line); }
   .card h3 { font-size: 19px; overflow-wrap: anywhere; }
   .card p { font-size: 15px; }
   .section-photo { aspect-ratio: 4/3; }
+  #vereine .split { gap: 14px; }
+  #vereine .split > div { display: contents; }
+  #vereine .sub, #vereine .club-result, #vereine .button-note { margin: 0; }
+  #vereine .club-photo { grid-row: 3; }
+  #vereine .club-contact { justify-items: stretch; text-align: center; }
+  #vereine .button-note { text-align: center; }
   .cal-inline { min-height: 640px; }
 }
 @media (max-width: 360px) {
@@ -315,15 +324,24 @@ footer { padding-block: 28px 65px; border-top: 1px solid var(--line); }
           <h3>Judoclub Sarnen</h3>
           <p><strong>5 gemeinsame Athletiktrainings im Jahr 2026.</strong><br>Bereits im zweiten Jahr in Folge.</p>
         </div>
-        <a class="btn btn-primary club-cta" href="mailto:limitless.athletes.kye@gmail.com?subject=Anfrage%20Vereinszusammenarbeit%20%E2%80%93%20Limitless%20Athletes&amp;body=Hoi%20Michael%0D%0A%0D%0AWir%20interessieren%20uns%20f%C3%BCr%20eine%20m%C3%B6gliche%20Zusammenarbeit%20im%20Bereich%20Athletiktraining.%0D%0A%0D%0AVerein%3A%0D%0ASportart%3A%0D%0AAnzahl%20Sportler%3A%0D%0AUnsere%20Ziele%20und%20Vorstellungen%3A%0D%0AKontaktperson%3A%0D%0ATelefonnummer%3A%0D%0A%0D%0AWir%20w%C3%BCrden%20uns%20%C3%BCber%20einen%20unverbindlichen%20Austausch%20freuen.">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false">
-            <rect x="3" y="5" width="18" height="14" rx="2"/>
-            <path d="m4 7 8 6 8-6"/>
-          </svg>
-          Vereinszusammenarbeit anfragen
-        </a>
+        <div class="club-contact">
+          <a class="btn btn-primary club-cta" href="tel:+41796333684">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M6 3h4l2 5-3 2a14 14 0 0 0 5 5l2-3 5 2v4a3 3 0 0 1-3 3A16 16 0 0 1 3 6a3 3 0 0 1 3-3Z"/>
+            </svg>
+            Jetzt persönlich anrufen
+          </a>
+          <p class="club-phone">079 633 36 84</p>
+          <a class="btn btn-ghost club-cta club-cta-secondary" href="mailto:limitless.athletes.kye@gmail.com?subject=Anfrage%20Vereinszusammenarbeit%20%E2%80%93%20Limitless%20Athletes&amp;body=Hoi%20Michael%0D%0A%0D%0AWir%20interessieren%20uns%20f%C3%BCr%20eine%20m%C3%B6gliche%20Zusammenarbeit%20im%20Bereich%20Athletiktraining.%0D%0A%0D%0AVerein%3A%0D%0ASportart%3A%0D%0AUngef%C3%A4hre%20Anzahl%20Teilnehmer%3A%0D%0AKontaktperson%3A%0D%0ATelefonnummer%3A%0D%0A%0D%0AWir%20freuen%20uns%20auf%20einen%20unverbindlichen%20Austausch.">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="m4 7 8 6 8-6"/>
+            </svg>
+            Anfrage per E-Mail
+          </a>
+          <p class="club-email">limitless.athletes.kye@gmail.com</p>
+        </div>
         <p class="button-note">Persönlich · Individuell · Unverbindlich</p>
-        <p class="club-email">limitless.athletes.kye@gmail.com</p>
       </div>
       <img class="club-photo" src="images/judoclub-sarnen-athletiktraining.jpg" alt="Judoclub Sarnen beim gemeinsamen Athletiktraining im Unterarmstütz" width="1200" height="900" loading="lazy">
     </div>
